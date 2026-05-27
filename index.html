@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium authentication portal with real-time field validation, custom password strength checklist, responsive glassmorphism aesthetic, and light/dark theme switching.">
+    <title>AuraAuth - Premium Authentication Portal</title>
+    
+    <!-- Google Fonts: Outfit for dynamic headings, Inter for high-readability UI text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Premium Interactive Background with glowing ambient blobs -->
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="auth-container">
+        <!-- Floating Theme & Utility Switcher -->
+        <header class="utility-bar">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">AuraAuth</span>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+                <!-- Moon Icon (Dark Mode Active) -->
+                <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <!-- Sun Icon (Light Mode Active) -->
+                <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Glassmorphism Portal Card -->
+        <div class="auth-card" id="auth-card">
+            
+            <!-- PANEL 1: LOGIN -->
+            <section class="form-panel active" id="login-panel" aria-live="polite">
+                <div class="panel-header">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Please enter your credentials to access your secure portal</p>
+                </div>
+                
+                <form id="login-form" novalidate autocomplete="on">
+                    <!-- Email / Username Input Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="login-email" required placeholder=" " aria-required="true">
+                            <label for="login-email">Email Address</label>
+                        </div>
+                        <span class="error-msg" id="login-email-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Password Input Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="login-password" required placeholder=" " aria-required="true">
+                            <label for="login-password">Password</label>
+                            <button type="button" class="password-toggle" aria-label="Show password" tabindex="0">
+                                <!-- Eye Icon -->
+                                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <!-- Eye-off Icon -->
+                                <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="login-password-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Remember Me and Forgot Password bar -->
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Remember me</span>
+                        </label>
+                        <button type="button" class="link-btn" id="to-forgot-btn">Forgot Password?</button>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="login-submit">
+                        <span class="btn-text">Log In</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </form>
+
+                <div class="panel-footer">
+                    <p>New to our platform? <button type="button" class="link-btn highlight" id="to-register-btn">Create an account</button></p>
+                </div>
+            </section>
+
+            <!-- PANEL 2: REGISTER -->
+            <section class="form-panel" id="register-panel" aria-live="polite">
+                <div class="panel-header">
+                    <h2>Establish Identity</h2>
+                    <p class="subtitle">Join our environment and experience state-of-the-art security</p>
+                </div>
+
+                <form id="register-form" novalidate>
+                    <!-- Full Name Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" id="register-name" required placeholder=" " aria-required="true">
+                            <label for="register-name">Full Name</label>
+                        </div>
+                        <span class="error-msg" id="register-name-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Email Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="register-email" required placeholder=" " aria-required="true">
+                            <label for="register-email">Email Address</label>
+                        </div>
+                        <span class="error-msg" id="register-email-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Password Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="register-password" required placeholder=" " aria-required="true">
+                            <label for="register-password">Create Password</label>
+                            <button type="button" class="password-toggle" aria-label="Show password" tabindex="0">
+                                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="register-password-error" aria-live="assertive"></span>
+                        
+                        <!-- Password Strength HUD Panel -->
+                        <div class="password-strength-container">
+                            <div class="strength-meter-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <span class="strength-label">Strength: <strong id="strength-text">Empty</strong></span>
+                            
+                            <ul class="strength-checklist" id="strength-checklist">
+                                <li class="check-item" data-rule="length">
+                                    <span class="check-icon">✕</span>
+                                    <span>At least 8 characters long</span>
+                                </li>
+                                <li class="check-item" data-rule="uppercase">
+                                    <span class="check-icon">✕</span>
+                                    <span>Contains an uppercase letter</span>
+                                </li>
+                                <li class="check-item" data-rule="number">
+                                    <span class="check-icon">✕</span>
+                                    <span>Contains a number</span>
+                                </li>
+                                <li class="check-item" data-rule="special">
+                                    <span class="check-icon">✕</span>
+                                    <span>Contains a special symbol</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="register-confirm-password" required placeholder=" " aria-required="true">
+                            <label for="register-confirm-password">Confirm Password</label>
+                        </div>
+                        <span class="error-msg" id="register-confirm-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Terms & Conditions Checkbox -->
+                    <div class="input-group">
+                        <label class="checkbox-container inline">
+                            <input type="checkbox" id="register-terms" required aria-required="true">
+                            <span class="checkmark"></span>
+                            <span class="label-text">I acknowledge and accept the <a href="#" class="link-span">Terms of Service</a> &amp; <a href="#" class="link-span">Privacy Policy</a></span>
+                        </label>
+                        <span class="error-msg" id="register-terms-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="register-submit">
+                        <span class="btn-text">Register Account</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </form>
+
+                <div class="panel-footer">
+                    <p>Already have an account? <button type="button" class="link-btn highlight" id="to-login-btn">Log In</button></p>
+                </div>
+            </section>
+
+            <!-- PANEL 3: FORGOT PASSWORD -->
+            <section class="form-panel" id="forgot-panel" aria-live="polite">
+                <div class="panel-header">
+                    <h2>Recover Credentials</h2>
+                    <p class="subtitle">Enter your registered email to receive authentication restoration steps</p>
+                </div>
+
+                <div class="success-banner hidden" id="forgot-success-banner">
+                    <span class="banner-icon">✓</span>
+                    <span class="banner-text">Password recovery token has been transmitted to your email inbox!</span>
+                </div>
+
+                <form id="forgot-form" novalidate>
+                    <!-- Email Group -->
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="forgot-email" required placeholder=" " aria-required="true">
+                            <label for="forgot-email">Registered Email Address</label>
+                        </div>
+                        <span class="error-msg" id="forgot-email-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="forgot-submit">
+                        <span class="btn-text">Transmit Recovery Link</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </form>
+
+                <div class="panel-footer">
+                    <button type="button" class="link-btn flex-center" id="forgot-back-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mini-icon">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12,19 5,12 12,5"></polyline>
+                        </svg>
+                        Return to Log In
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANEL 4: SUCCESS/DASHBOARD MOCKUP -->
+            <section class="form-panel" id="success-panel" aria-live="polite">
+                <div class="success-celebration">
+                    <div class="success-checkmark-wrapper">
+                        <div class="success-checkmark"></div>
+                    </div>
+                    <h2>Access Granted</h2>
+                    <p class="subtitle">Security handshake completed successfully.</p>
+                </div>
+
+                <div class="profile-card">
+                    <div class="avatar" id="avatar-initials">UA</div>
+                    <div class="profile-info">
+                        <h3 id="user-display-name">User Account</h3>
+                        <p id="user-display-email">user@domain.com</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-preview">
+                    <h4>Session Diagnostics</h4>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <span class="metric-title">Handshake</span>
+                            <span class="metric-value positive">Secure (AES)</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Threat Index</span>
+                            <span class="metric-value low">0.00%</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Auth Token</span>
+                            <span class="metric-value">Active Session</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="submit-btn outline" id="sign-out-btn">Terminated Session (Sign Out)</button>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-bar">
+        <p>&copy; 2026 AuraAuth Systems. Continuous zero-trust validation.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1104 @@
+/* ==========================================================================
+   AURAAUTH DESIGN SYSTEM & STYLESHEET
+   Harmonious design using flexible CSS custom variables (light & dark)
+   ========================================================================== */
+
+/* Design Tokens Definitions */
+:root {
+    /* Dark Mode Defaults */
+    --font-heading: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Base Color Tokens (HSL based for easy shifting) */
+    --bg-primary: hsl(225, 28%, 6%);
+    --bg-secondary: hsl(225, 22%, 10%);
+    --card-bg: rgba(13, 17, 28, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-glow: rgba(139, 92, 246, 0.15); /* Purple glow */
+    
+    --text-primary: hsl(210, 38%, 95%);
+    --text-secondary: hsl(211, 20%, 65%);
+    --text-muted: hsl(211, 15%, 45%);
+    
+    --primary: hsl(263, 90%, 65%);       /* Intense Violet */
+    --primary-hover: hsl(263, 90%, 72%);
+    --primary-glow: rgba(139, 92, 246, 0.35);
+    
+    --accent: hsl(190, 95%, 50%);        /* Vibrant Cyan */
+    --accent-glow: rgba(6, 182, 212, 0.3);
+    
+    --error: hsl(350, 85%, 58%);         /* Crimson Error */
+    --error-bg: rgba(239, 68, 68, 0.08);
+    --error-border: rgba(239, 68, 68, 0.2);
+    
+    --success: hsl(150, 75%, 50%);       /* Emerald Success */
+    --success-bg: rgba(16, 185, 129, 0.08);
+    
+    --input-bg: rgba(255, 255, 255, 0.03);
+    --input-border: rgba(255, 255, 255, 0.08);
+    --input-focus-border: hsl(263, 90%, 65%);
+    
+    --checkbox-bg: rgba(255, 255, 255, 0.05);
+    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --backdrop-blur-value: 16px;
+    --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Light Theme overrides */
+html[data-theme="light"] {
+    --bg-primary: hsl(220, 30%, 95%);
+    --bg-secondary: hsl(220, 20%, 88%);
+    --card-bg: rgba(255, 255, 255, 0.45);
+    --card-border: rgba(255, 255, 255, 0.6);
+    --card-glow: rgba(139, 92, 246, 0.06);
+    
+    --text-primary: hsl(224, 47%, 12%);
+    --text-secondary: hsl(220, 15%, 38%);
+    --text-muted: hsl(220, 10%, 55%);
+    
+    --primary: hsl(263, 85%, 55%);
+    --primary-hover: hsl(263, 85%, 48%);
+    --primary-glow: rgba(139, 92, 246, 0.2);
+    
+    --accent: hsl(190, 85%, 42%);
+    --accent-glow: rgba(6, 182, 212, 0.15);
+    
+    --error: hsl(350, 85%, 48%);
+    --error-bg: rgba(220, 38, 38, 0.06);
+    --error-border: rgba(220, 38, 38, 0.15);
+    
+    --success: hsl(152, 75%, 38%);
+    --success-bg: rgba(5, 150, 105, 0.06);
+    
+    --input-bg: rgba(255, 255, 255, 0.6);
+    --input-border: rgba(0, 0, 0, 0.08);
+    --input-focus-border: hsl(263, 85%, 55%);
+    
+    --checkbox-bg: rgba(0, 0, 0, 0.03);
+    --shadow-premium: 0 25px 50px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* ==========================================================================
+   AMBIENT BACKGROUND ANIMS
+   ========================================================================== */
+.ambient-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.45;
+    mix-blend-mode: screen;
+    animation: blob-float 20s infinite alternate ease-in-out;
+}
+
+html[data-theme="light"] .blob {
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+    filter: blur(80px);
+}
+
+.blob-1 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--primary) 0%, rgba(139, 92, 246, 0) 70%);
+    top: -10%;
+    left: -10%;
+    animation-duration: 25s;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent) 0%, rgba(6, 182, 212, 0) 70%);
+    bottom: -15%;
+    right: -10%;
+    animation-duration: 30s;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, hsl(320, 85%, 60%) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 40%;
+    right: 25%;
+    animation-duration: 18s;
+    animation-delay: -10s;
+}
+
+@keyframes blob-float {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(50px, -70px) scale(1.15);
+    }
+    66% {
+        transform: translate(-30px, 40px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+/* ==========================================================================
+   HEADER / LOGO / UTILITY BAR
+   ========================================================================== */
+.auth-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2.5rem 1.5rem;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.utility-bar {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: default;
+    user-select: none;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.theme-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.theme-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px -8px var(--primary-glow);
+}
+
+html[data-theme="light"] .theme-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+.icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Toggle visibility of icons based on theme state */
+html[data-theme="dark"] .sun-icon {
+    display: none;
+}
+
+html[data-theme="light"] .moon-icon {
+    display: none;
+}
+
+html[data-theme="dark"] .moon-icon {
+    transform: rotate(360deg);
+}
+
+html[data-theme="light"] .sun-icon {
+    transform: rotate(360deg);
+}
+
+/* ==========================================================================
+   GLASSMORPHISM PORTAL CARD
+   ========================================================================== */
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    box-shadow: var(--shadow-premium), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(var(--backdrop-blur-value));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur-value));
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Subtle glow around the card based on mouse/active states */
+.auth-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--card-border), var(--card-glow), transparent, var(--card-border));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   PANEL LAYOUT & CARD SLIDE STATES
+   ========================================================================== */
+.form-panel {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.form-panel.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.panel-header {
+    margin-bottom: 2.2rem;
+}
+
+.panel-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, var(--text-primary) 30%, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   FORM INPUT ELEMENTS
+   ========================================================================== */
+.input-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 1.1rem 1rem 1.1rem 2.8rem;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 16px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+/* Add custom padding for right-side buttons (e.g. eye toggle) */
+.input-wrapper input[type="password"] {
+    padding-right: 3rem;
+}
+
+/* Hover input field */
+.input-wrapper input:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="light"] .input-wrapper input:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Focused input field */
+.input-wrapper input:focus {
+    border-color: var(--input-focus-border);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+html[data-theme="light"] .input-wrapper input:focus {
+    background: #ffffff;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* Input Icons */
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.input-icon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+/* Input focus icon highlight */
+.input-wrapper input:focus ~ .input-icon {
+    color: var(--primary);
+}
+
+/* Premium Floating Labels */
+.input-wrapper label {
+    position: absolute;
+    left: 2.8rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: var(--transition-smooth);
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+/* Floating Label Animation triggers */
+.input-wrapper input:focus ~ label,
+.input-wrapper input:not(:placeholder-shown) ~ label {
+    transform: translate(-1.8rem, -1.9rem) scale(0.85);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Adjust layout when focused/filled */
+.input-wrapper input:focus ~ .input-icon,
+.input-wrapper input:not(:placeholder-shown) ~ .input-icon {
+    opacity: 0.4;
+}
+
+/* Password eye toggler style */
+.password-toggle {
+    position: absolute;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    outline: none;
+}
+
+.password-toggle:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.password-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   FORM OPTION MODULE (Checkbox & Links)
+   ========================================================================== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.2rem 0.2rem;
+}
+
+/* Custom Checkbox Design */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    height: 1.15rem;
+    width: 1.15rem;
+    background-color: var(--checkbox-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 6px;
+    margin-right: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .checkbox-container:hover input ~ .checkmark {
+    border-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px -3px var(--primary-glow);
+}
+
+/* Inside the checkmark symbol */
+.checkmark::after {
+    content: "";
+    display: none;
+    width: 0.3rem;
+    height: 0.55rem;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 2px;
+}
+
+.checkbox-container input:checked ~ .checkmark::after {
+    display: block;
+}
+
+.checkbox-container.inline {
+    align-items: flex-start;
+    line-height: 1.4;
+}
+
+.checkbox-container.inline .checkmark {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.link-span {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.link-span:hover {
+    text-decoration: underline;
+    color: var(--primary-hover);
+}
+
+/* Modern Hyperlink Buttons */
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    outline: none;
+    border-radius: 4px;
+}
+
+.link-btn:hover {
+    color: var(--primary);
+}
+
+.link-btn.highlight {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.link-btn.highlight:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.link-btn.flex-center {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 auto;
+}
+
+.mini-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* ==========================================================================
+   BUTTON LAYOUTS & STATES
+   ========================================================================== */
+.submit-btn {
+    width: 100%;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, hsl(263, 80%, 55%) 100%);
+    border: none;
+    border-radius: 16px;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -10px var(--primary-glow);
+    transition: var(--transition-bounce);
+    outline: none;
+    user-select: none;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -8px var(--primary-glow);
+    background: linear-gradient(135deg, var(--primary-hover) 0%, hsl(263, 80%, 60%) 100%);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 6px 15px -8px var(--primary-glow);
+}
+
+.submit-btn.outline {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    box-shadow: none;
+}
+
+.submit-btn.outline:hover {
+    background: var(--input-bg);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+}
+
+/* Spinners for loading states */
+.btn-spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Disabled State */
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   ERROR SYSTEM
+   ========================================================================== */
+.error-msg {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+    margin-left: 0.4rem;
+    display: block;
+    min-height: 1rem;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: var(--transition-smooth);
+}
+
+/* Visual error active class */
+.error-msg.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shake Animation when submitting inputs with error */
+.shake {
+    animation: shake-anim 0.4s ease-in-out;
+}
+
+@keyframes shake-anim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* Field highlight upon validation error */
+.input-wrapper.field-error input {
+    border-color: var(--error);
+    background-color: var(--error-bg);
+}
+
+.input-wrapper.field-error input:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.input-wrapper.field-error .input-icon {
+    color: var(--error);
+}
+
+/* Custom Success Notification Banner */
+.success-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--success-bg);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--success);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    animation: slide-down 0.4s ease forwards;
+}
+
+.banner-icon {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   PASSWORD STRENGTH HUD PANEL
+   ========================================================================== */
+.password-strength-container {
+    margin-top: 0.8rem;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 0.85rem;
+    border: 1px solid var(--card-border);
+    transition: var(--transition-smooth);
+}
+
+html[data-theme="light"] .password-strength-container {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* Bar meter skeleton */
+.strength-meter-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+}
+
+html[data-theme="light"] .strength-meter-bar {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* Dynamic color bar matching strength state */
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.3s ease;
+}
+
+/* Strength level colors classes */
+.strength-weak {
+    background-color: var(--error);
+    width: 25%;
+}
+
+.strength-fair {
+    background-color: hsl(40, 95%, 52%); /* Warm Orange */
+    width: 50%;
+}
+
+.strength-medium {
+    background-color: hsl(190, 95%, 45%); /* Sky Cyan */
+    width: 75%;
+}
+
+.strength-strong {
+    background-color: var(--success);
+    width: 100%;
+}
+
+.strength-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.65rem;
+}
+
+.strength-label strong {
+    transition: color 0.3s ease;
+}
+
+/* Criteria checklist items */
+.strength-checklist {
+    list-style-type: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+}
+
+.check-item {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: var(--transition-smooth);
+}
+
+.check-icon {
+    font-weight: 700;
+    transition: var(--transition-bounce);
+    width: 12px;
+    text-align: center;
+}
+
+/* When validation checks out */
+.check-item.satisfied {
+    color: var(--success);
+}
+
+.check-item.satisfied .check-icon {
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   SUCCESS DASHBOARD PANEL MOCKUP
+   ========================================================================== */
+.success-celebration {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Circle check animation */
+.success-checkmark-wrapper {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.success-checkmark {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.success-checkmark::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 24px;
+    border: solid var(--success);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+    top: 11px;
+    left: 21px;
+    transform-origin: center;
+    opacity: 0;
+    animation: draw-check 0.4s ease 0.4s forwards;
+}
+
+@keyframes pop-in {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes draw-check {
+    from {
+        height: 0;
+        width: 0;
+        opacity: 0;
+    }
+    50% {
+        height: 0;
+        width: 12px;
+        opacity: 1;
+    }
+    to {
+        height: 24px;
+        width: 12px;
+        opacity: 1;
+    }
+}
+
+/* Mock Dashboard Profile Badge */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+html[data-theme="light"] .profile-card {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.avatar {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px -3px var(--primary-glow);
+}
+
+.profile-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+}
+
+.profile-info p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Dashboard Diagnostics Matrix */
+.dashboard-preview {
+    margin-bottom: 2rem;
+}
+
+.dashboard-preview h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+.metric-card {
+    background: rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    text-align: center;
+}
+
+html[data-theme="light"] .metric-card {
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.metric-title {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.metric-value {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-value.positive {
+    color: var(--success);
+}
+
+.metric-value.low {
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.footer-bar {
+    width: 100%;
+    padding: 1.5rem;
+    text-align: center;
+    z-index: 1;
+}
+
+.footer-bar p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+
+/* Mobile view scaling */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .auth-card {
+        padding: 2.2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .panel-header h2 {
+        font-size: 1.65rem;
+    }
+
+    .strength-checklist {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+
+    .metric-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .metric-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 1rem;
+        text-align: left;
+    }
+
+    .metric-title {
+        margin-bottom: 0;
+    }
+}
+
+/* High-res scaling on huge devices to maintain premium proportions */
+@media (min-width: 1400px) {
+    .auth-card {
+        max-width: 520px;
+        padding: 3.5rem 3rem;
+    }
+}
